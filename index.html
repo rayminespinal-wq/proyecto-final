@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi Gestor Académico</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <div class="app">
+
+    <aside class="sidebar">
+      <h1 class="brand">Mi Gestor Académico</h1>
+
+      <nav aria-label="Asignaturas">
+        <button class="subject-link is-active" data-subject="all">Todas las asignaturas</button>
+        <div id="subjectList"></div>
+      </nav>
+
+      <form id="subjectForm" class="subject-form">
+        <label for="subjectName">Nueva asignatura</label>
+        <input id="subjectName" type="text" maxlength="40" placeholder="Ej. Cálculo II" required>
+        <div id="swatches" class="swatches" aria-label="Colores sugeridos"></div>
+        <input id="subjectColor" type="color" value="#2f9e6b" aria-label="Color de la asignatura">
+        <button type="submit" class="btn btn-light">Añadir asignatura</button>
+      </form>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2>Panel de seguimiento</h2>
+          <p id="todayLabel" class="muted"></p>
+        </div>
+        <button id="newTaskBtn" class="btn btn-primary">Nueva tarea</button>
+      </header>
+
+      <section class="stats" aria-label="Resumen">
+        <article class="stat stat-orange"><strong id="statTotal">0</strong><span>Tareas totales</span></article>
+        <article class="stat stat-green"><strong id="statDone">0</strong><span>Completadas</span></article>
+        <article class="stat stat-blue"><strong id="statLate">0</strong><span>Vencidas</span></article>
+        <article class="stat stat-dark">
+          <strong id="statPercent">0%</strong><span>Cumplimiento general</span>
+          <div class="bar"><i id="statBar"></i></div>
+        </article>
+      </section>
+
+      <div class="columns">
+        <section class="panel">
+          <div class="panel-head">
+            <h3>Tareas <span id="taskCount" class="muted"></span></h3>
+            <div class="filters">
+              <input id="searchInput" type="search" placeholder="Buscar tarea…" aria-label="Buscar tarea">
+              <select id="statusFilter" aria-label="Filtrar por estado">
+                <option value="all">Todas</option>
+                <option value="pending">Pendientes</option>
+                <option value="done">Completadas</option>
+                <option value="late">Vencidas</option>
+              </select>
+              <select id="sortFilter" aria-label="Ordenar">
+                <option value="date">Por fecha de entrega</option>
+                <option value="progress">Por avance</option>
+                <option value="priority">Por prioridad</option>
+              </select>
+            </div>
+          </div>
+          <div id="dateChip" class="date-chip" hidden></div>
+          <ul id="taskList" class="task-list"></ul>
+        </section>
+
+        <div class="side-col">
+          <section class="panel">
+            <div class="panel-head cal-head">
+              <button id="calPrev" class="icon-btn dark" aria-label="Mes anterior">‹</button>
+              <h3 id="calTitle"></h3>
+              <button id="calNext" class="icon-btn dark" aria-label="Mes siguiente">›</button>
+            </div>
+            <div id="calendar" class="calendar"></div>
+            <p class="muted cal-hint">Toca un día para ver sus entregas.</p>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head"><h3>Avance por asignatura</h3></div>
+            <ul id="progressList" class="progress-list"></ul>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="taskDialog">
+    <form id="taskForm" method="dialog">
+      <h3 id="dialogTitle">Nueva tarea</h3>
+
+      <label for="taskTitle">Título</label>
+      <input id="taskTitle" type="text" maxlength="80" required>
+
+      <label for="taskSubject">Asignatura</label>
+      <select id="taskSubject" required></select>
+
+      <label for="taskDate">Fecha de entrega</label>
+      <input id="taskDate" type="date" required>
+
+      <label for="taskPriority">Prioridad</label>
+      <select id="taskPriority">
+        <option value="high">Alta</option>
+        <option value="medium" selected>Media</option>
+        <option value="low">Baja</option>
+      </select>
+
+      <label for="taskProgress">Avance: <output id="taskProgressOut">0%</output></label>
+      <input id="taskProgress" type="range" min="0" max="100" step="5" value="0">
+
+      <div class="dialog-actions">
+        <button type="button" id="cancelBtn" class="btn btn-ghost">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Guardar tarea</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="toastMsg"></span>
+    <button id="toastUndo" class="toast-undo" type="button">Deshacer</button>
+  </div>
+
+  <script src="archivo.js"></script>
+</body>
+</html>
